@@ -10,7 +10,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const cartsFilePath = path.join(__dirname, '../data/carts.json');
-const productsFilePath = path.join(__dirname, '../data/products.json'); 
+const productsFilePath = path.join(__dirname, '../data/productos.json'); 
 
 const cartManager = new CartManager(cartsFilePath);
 const productManager = new ProductManager(productsFilePath); 
@@ -56,8 +56,8 @@ router.post('/:cid/products/:pid', async (req, res) => {
 
         res.json({ status: 'success', payload: updatedCart });
     } catch (error) {
-        console.error("Error al agregar al carrito:",error);
-        res.status(500).json({ status: 'error', message: 'Error al agregar el producto al carrito' });
+        console.error("ERROR REAL EN RUTA CARTS:", error); // <-- Poné esto para ver el error exacto
+        res.status(500).json({ status: 'error', message: error.message });
     }
 });
 

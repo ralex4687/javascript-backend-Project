@@ -16,5 +16,23 @@
     "thumbnail": "sin imagen",
     "code": "PZZ002",
     "stock": 15
+  },
+  {
+    "id": 3,
+    "title": "Pizza Pepperoni",
+    "description": "Pizza con pepperoni y queso",
+    "price": 14000,
+    "thumbnail": "sin imagen",
+    "code": "PZZ003",
+    "stock": 20
+  },
+  {
+    "id": 4,
+    "title": "Pizza Vegetariana",
+    "description": "Pizza con vegetales frescos",
+    "price": 13000,
+    "thumbnail": "sin imagen",
+    "code": "PZZ004",
+    "stock": 10
   }
 ]
