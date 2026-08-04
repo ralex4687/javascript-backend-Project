@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "title": "Pizza Muzzarella",
+    "description": "Clásica pizza con muzzarella y orégano",
+    "price": 12000,
+    "thumbnail": "sin imagen",
+    "code": "PZZ001",
+    "stock": 25
+  },
+  {
+    "id": 2,
+    "title": "Pizza Especial",
+    "description": "Muzzarella, jamón y morrones",
+    "price": 15000,
+    "thumbnail": "sin imagen",
+    "code": "PZZ002",
+    "stock": 15
+  }
+]
