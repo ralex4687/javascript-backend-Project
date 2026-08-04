@@ -57,6 +57,30 @@ export class CartManager {
             });
         }
 
+        // Guardamos los cambios en el archivo
+        await fs.writeFile(this.path, JSON.stringify(carts, null, 2), 'utf-8');
+        return cart;
+    }
+    
+    // Eliminar un producto específico del carrito
+    async deleteProductFromCart(cartId, productId) {
+        const carts = await this.getCarts();
+        const cartIndex = carts.findIndex(c => c.id === Number(cartId));
+
+        if (cartIndex === -1) {
+            return null; // El carrito no existe
+        }
+
+        const cart = carts[cartIndex];
+        // Filtramos los productos para dejar todos MENOS el que queremos eliminar
+        const initialLength = cart.products.length;
+        cart.products = cart.products.filter(p => p.product !== Number(productId));
+
+        // Si el tamaño del array no cambió, el producto no estaba en el carrito
+        if (cart.products.length === initialLength) {
+            return { error: 'El producto no estaba en el carrito' };
+        }
+
         await fs.writeFile(this.path, JSON.stringify(carts, null, 2), 'utf-8');
         return cart;
     }

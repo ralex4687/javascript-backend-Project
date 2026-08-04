@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { CartManager } from '../managers/CartManager.js';
+import { ProductManager } from '../managers/ProductManager.js'; 
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -7,11 +8,13 @@ const router = Router();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const filePath = path.join(__dirname, '../data/carts.json');
 
-const cartManager = new CartManager(filePath);
+const cartsFilePath = path.join(__dirname, '../data/carts.json');
+const productsFilePath = path.join(__dirname, '../data/products.json'); 
 
-// 1. POST /api/carts -> Crear un nuevo carrito
+const cartManager = new CartManager(cartsFilePath);
+const productManager = new ProductManager(productsFilePath); 
+
 router.post('/', async (req, res) => {
     try {
         const newCart = await cartManager.createCart();
@@ -21,7 +24,6 @@ router.post('/', async (req, res) => {
     }
 });
 
-// 2. GET /api/carts/:cid -> Listar los productos que pertenecen a un carrito
 router.get('/:cid', async (req, res) => {
     try {
         const { cid } = req.params;
@@ -37,10 +39,17 @@ router.get('/:cid', async (req, res) => {
     }
 });
 
-// 3. POST /api/carts/:cid/product/:pid -> Agregar un producto al carrito
+
 router.post('/:cid/product/:pid', async (req, res) => {
     try {
         const { cid, pid } = req.params;
+
+        
+        const productExists = await productManager.getProductById(pid);
+        if (!productExists) {
+            return res.status(404).json({ status: 'error', message: 'Producto no encontrado' });
+        }
+
         const updatedCart = await cartManager.addProductToCart(cid, pid);
 
         if (!updatedCart) {
