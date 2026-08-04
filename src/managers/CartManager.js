@@ -28,7 +28,7 @@ export class CartManager {
         
         const newCart = {
             id: newId,
-            products: [] // Cada carrito empieza con un array de productos vacío
+            products: [] 
         };
 
         carts.push(newCart);
@@ -47,7 +47,7 @@ export class CartManager {
         const existingProductIndex = cart.products.findIndex(p => p.product === Number(productId));
 
         if (existingProductIndex !== -1) {
-            // Si el producto ya está en el carrito, sumamos cantidad
+            // Si el producto ya está, sumamos cantidad
             cart.products[existingProductIndex].quantity += 1;
         } else {
             // Si no está, lo agregamos con cantidad 1
@@ -57,26 +57,24 @@ export class CartManager {
             });
         }
 
-        // Guardamos los cambios en el archivo
+        // GUARDAR CAMBIOS (Esta parte faltaba)
         await fs.writeFile(this.path, JSON.stringify(carts, null, 2), 'utf-8');
         return cart;
     }
-    
+
     // Eliminar un producto específico del carrito
     async deleteProductFromCart(cartId, productId) {
         const carts = await this.getCarts();
         const cartIndex = carts.findIndex(c => c.id === Number(cartId));
 
         if (cartIndex === -1) {
-            return null; // El carrito no existe
+            return null; 
         }
 
         const cart = carts[cartIndex];
-        // Filtramos los productos para dejar todos MENOS el que queremos eliminar
         const initialLength = cart.products.length;
         cart.products = cart.products.filter(p => p.product !== Number(productId));
 
-        // Si el tamaño del array no cambió, el producto no estaba en el carrito
         if (cart.products.length === initialLength) {
             return { error: 'El producto no estaba en el carrito' };
         }

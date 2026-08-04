@@ -39,11 +39,9 @@ router.get('/:cid', async (req, res) => {
     }
 });
 
-
-router.post('/:cid/product/:pid', async (req, res) => {
+router.post('/:cid/products/:pid', async (req, res) => {
     try {
         const { cid, pid } = req.params;
-
         
         const productExists = await productManager.getProductById(pid);
         if (!productExists) {
@@ -58,7 +56,27 @@ router.post('/:cid/product/:pid', async (req, res) => {
 
         res.json({ status: 'success', payload: updatedCart });
     } catch (error) {
+        console.error("Error al agregar al carrito:",error);
         res.status(500).json({ status: 'error', message: 'Error al agregar el producto al carrito' });
+    }
+});
+
+router.delete('/:cid/products/:pid', async (req, res) => {
+    try {
+        const { cid, pid } = req.params;
+        const result = await cartManager.deleteProductFromCart(cid, pid);
+
+        if (!result) {
+            return res.status(404).json({ status: 'error', message: 'Carrito no encontrado' });
+        }
+
+        if (result.error) {
+            return res.status(404).json({ status: 'error', message: result.error });
+        }
+
+        res.json({ status: 'success', payload: result });
+    } catch (error) {
+        res.status(500).json({ status: 'error', message: 'Error al eliminar el producto del carrito' });
     }
 });
 
