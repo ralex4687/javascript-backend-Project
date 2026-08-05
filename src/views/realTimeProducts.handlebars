@@ -1,0 +1,22 @@
+<h1>Productos en Tiempo Real (WebSockets)</h1>
+
+<!-- Formulario simple para agregar producto -->
+<h2>Agregar nuevo producto</h2>
+<form id="productForm">
+    <input type="text" id="title" placeholder="Título" required />
+    <input type="text" id="description" placeholder="Descripción" required />
+    <input type="number" id="price" placeholder="Precio" required />
+    <input type="text" id="code" placeholder="Código" required />
+    <input type="number" id="stock" placeholder="Stock" required />
+    <input type="text" id="category" placeholder="Categoría" required />
+    <button type="submit">Crear Producto</button>
+</form>
+
+<h2>Lista dinámica</h2>
+<ul id="product-list">
+    <!-- Se llena con socket.io -->
+</ul>
+
+<!-- Script de Socket.io del cliente -->
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/realTimeProducts.js"></script>
