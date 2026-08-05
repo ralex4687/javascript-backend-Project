@@ -26,8 +26,8 @@ router.post('/', async (req, res) => {
 
 router.get('/:cid', async (req, res) => {
     try {
-        const { cid } = req.params;
-        const cart = await cartManager.getCartById(cid);
+        const cartId = req.params.cid;
+        const cart = await cartManager.getCartById(cartId);
 
         if (!cart) {
             return res.status(404).json({ status: 'error', message: 'Carrito no encontrado' });
@@ -35,7 +35,7 @@ router.get('/:cid', async (req, res) => {
 
         res.json({ status: 'success', payload: cart.products });
     } catch (error) {
-        res.status(500).json({ status: 'error', message: 'Error al obtener el carrito' });
+        res.status(500).json({ status: 'error', message: error.message });
     }
 });
 
@@ -56,7 +56,7 @@ router.post('/:cid/products/:pid', async (req, res) => {
 
         res.json({ status: 'success', payload: updatedCart });
     } catch (error) {
-        console.error("ERROR REAL EN RUTA CARTS:", error); // <-- Poné esto para ver el error exacto
+        console.error("ERROR REAL EN RUTA CARTS:", error); 
         res.status(500).json({ status: 'error', message: error.message });
     }
 });

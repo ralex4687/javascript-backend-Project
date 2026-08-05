@@ -18,7 +18,9 @@ export class CartManager {
     // Buscar un carrito por ID
     async getCartById(id) {
         const carts = await this.getCarts();
-        return carts.find(c => c.id === Number(id)) || null;
+
+        const cart = carts.find(c => c.id == id);
+        return cart || null;
     }
 
     // Crear un carrito nuevo vacío

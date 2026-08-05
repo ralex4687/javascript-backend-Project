@@ -5,14 +5,14 @@ import { fileURLToPath } from 'url';
 
 const router = Router();
 
-// Configuración de rutas relativas con ES Modules
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const filePath = path.join(__dirname, '../data/productos.json');
 
 const productManager = new ProductManager(filePath);
 
-// Ruta GET /api/products
+
 router.get('/', async (req, res) => {
     try {
         const products = await productManager.getProducts();
@@ -28,7 +28,7 @@ router.get('/:id', async (req, res) => {
         const product = await productManager.getProductById(id);
 
         if (!product) {
-            return res.status(404).json({ 
+            return res.status(404).json({ teng
                 status: 'error', 
                 message: `El producto con el ID ${id} no fue encontrado` 
             });
@@ -40,7 +40,7 @@ router.get('/:id', async (req, res) => {
     }
 });
 
-// Ruta POST /api/products
+
 router.post('/', async (req, res) => {
     try {
         const body = req.body;
