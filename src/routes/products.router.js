@@ -5,13 +5,11 @@ import { fileURLToPath } from 'url';
 
 const router = Router();
 
-
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const filePath = path.join(__dirname, '../data/productos.json');
 
 const productManager = new ProductManager(filePath);
-
 
 router.get('/', async (req, res) => {
     try {
@@ -28,7 +26,7 @@ router.get('/:id', async (req, res) => {
         const product = await productManager.getProductById(id);
 
         if (!product) {
-            return res.status(404).json({ teng
+            return res.status(404).json({ 
                 status: 'error', 
                 message: `El producto con el ID ${id} no fue encontrado` 
             });
@@ -39,7 +37,6 @@ router.get('/:id', async (req, res) => {
         res.status(500).json({ status: 'error', message: 'Error al buscar el producto' });
     }
 });
-
 
 router.post('/', async (req, res) => {
     try {
