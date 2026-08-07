@@ -1,22 +1,42 @@
-<h1>Productos en Tiempo Real (WebSockets)</h1>
+<h1 class="mb-4 text-center text-info">Panel de Administrador (Sockets)</h1>
 
-<!-- Formulario simple para agregar producto -->
-<h2>Agregar nuevo producto</h2>
-<form id="productForm">
-    <input type="text" id="title" placeholder="Título" required />
-    <input type="text" id="description" placeholder="Descripción" required />
-    <input type="number" id="price" placeholder="Precio" required />
-    <input type="text" id="code" placeholder="Código" required />
-    <input type="number" id="stock" placeholder="Stock" required />
-    <input type="text" id="category" placeholder="Categoría" required />
-    <button type="submit">Crear Producto</button>
-</form>
+<div class="row">
 
-<h2>Lista dinámica</h2>
-<ul id="product-list">
-    <!-- Se llena con socket.io -->
-</ul>
+    <div class="col-md-4">
+        <div class="card shadow-sm p-4 border-0 rounded">
+            <h4 class="mb-3">Agregar Producto</h4>
+            <form id="productForm">
+                <div class="mb-2">
+                    <input type="text" id="title" class="form-control" placeholder="Título (Ej: Pizza)" required>
+                </div>
+                <div class="mb-2">
+                    <input type="text" id="description" class="form-control" placeholder="Descripción" required>
+                </div>
+                <div class="mb-2">
+                    <input type="number" id="price" class="form-control" placeholder="Precio" required>
+                </div>
+                <div class="mb-2">
+                    <input type="text" id="code" class="form-control" placeholder="Código (Ej: PZ01)" required>
+                </div>
+                <div class="mb-3">
+                    <input type="number" id="stock" class="form-control" placeholder="Stock" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 fw-bold">Crear Producto</button>
+            </form>
+        </div>
+    </div>
 
-<!-- Script de Socket.io del cliente -->
+    
+    <div class="col-md-8">
+        <div class="card shadow-sm p-4 border-0 rounded">
+            <h4 class="mb-3">Productos en Vivo</h4>
+            <ul id="productsList" class="list-group">
+                
+            </ul>
+        </div>
+    </div>
+</div>
+
+
 <script src="/socket.io/socket.io.js"></script>
 <script src="/js/realTimeProducts.js"></script>
